@@ -1,0 +1,36 @@
+---
+title: "Introduction to pwlapprox2d"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Introduction to pwlapprox2d}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r}
+# Load package
+library(pwlapprox2d)
+
+# Define function to approximate
+f <- function(x) log(x)
+domain <- c(1, 10)
+
+# Compute piecewise linear approximation
+result <- adaptive_pwl_fit(
+  f, 
+  domain, 
+  tol = 1e-4, 
+  initial_points = 5, 
+  smallconst = 0.01
+)
+
+# Plot the original function and PWL approximation
+plot(seq(domain[1], domain[2], length.out = 1000),
+     f(seq(domain[1], domain[2], length.out = 1000)),
+     type = "l", col = "blue", ylab = "y", xlab = "x")
+with(result, {
+  for(i in 1:nrow(PWL)) {
+    segments(PWL[i, 3], PWL[i, 2] + PWL[i, 1]*PWL[i, 3],
+             PWL[i, 4], PWL[i, 2] + PWL[i, 1]*PWL[i, 4], col = "red", lwd = 2)
+  }
+})

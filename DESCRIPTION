@@ -1,0 +1,15 @@
+Package: pwlapprox2d
+Title: Approximates Univariate Continuous Functions through Piecewise Linear Regression
+Version: 0.1.0
+Authors@R: person("John", "Warwicker", email = "john.warwicker@kit.edu", role = c("aut", "cre"))
+Description: Allows users to find a piecewise linear regression approximation to a given continuous univariate function within a specified error tolerance.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Imports: 
+    nloptr
+Suggests: 
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
