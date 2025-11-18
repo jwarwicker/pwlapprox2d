@@ -29,4 +29,3 @@ A list containing the optimization result
 \description{
 Core Optimization Function
 }
-\keyword{internal}

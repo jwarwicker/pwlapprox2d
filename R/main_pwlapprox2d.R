@@ -7,7 +7,7 @@
 #' @param verbose Logical. Print progress.
 #'
 #' @return A list containing the optimization result
-#' @keywords internal
+#' @export
 optimize_main <- function(choice = 1, accuracy = 0.01, init_points = 50,
                           max_iter = 100, verbose = TRUE) {
 

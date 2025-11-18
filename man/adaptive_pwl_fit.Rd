@@ -42,19 +42,11 @@ envelope until the maximum error between the PWL and \eqn{f} is within a given t
 \examples{
 f <- function(x) log(x)
 domain <- c(1, 10)
-result <- adaptive_pwl_fit(f, domain, tol = 1e-4, initial_points = 5, smallconst = 0.01)
+res <- adaptive_pwl_fit(f, domain, tol = 1e-4, initial_points = 10, smallconst = 0.01)
 
-# Plot the function and approximation
-x_vals <- seq(domain[1], domain[2], length.out = 1000)
-y_vals <- f(x_vals)
-plot(x_vals, y_vals, type = "l", col = "blue", ylab = "y", xlab = "x")
-
-with(result, {
-  for(i in 1:nrow(PWL)) {
-    segments(PWL[i, 3], PWL[i, 2] + PWL[i, 1] * PWL[i, 3],
-             PWL[i, 4], PWL[i, 2] + PWL[i, 1] * PWL[i, 4],
-             col = "red", lwd = 2)
-  }
-})
+cat("x,y\n")
+for(i in 1:nrow(res$data)) {
+  cat(paste(res$data[i, 1], res$data[i, 2], sep = ","), "\n")
+}
 
 }
